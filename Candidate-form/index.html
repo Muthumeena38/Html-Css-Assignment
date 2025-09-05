@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Details</title>
+  <!-- Linking CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Candidate Information</h1>
+    <form id="candidateForm" action="javascript:void(0);" enctype="multipart/form-data">
+
+      
+      <!-- Personal Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+        <label>Full Name:</label>
+        <input type="text" name="fullname" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <label>Email ID:</label>
+        <input type="email" name="email" id="email" required>
+        <div class="error" id="emailError">Please enter a valid email address.</div>
+
+        <label>Mobile Number:</label>
+        <input type="tel" name="phone" id="phone" required>
+        <div class="error" id="phoneError">Please enter a valid 10-digit mobile number.</div>
+
+        <label>Current Address:</label>
+        <textarea name="address" rows="3" required></textarea>
+      </fieldset>
+
+      <!-- Educational Details -->
+      <fieldset>
+        <legend>Educational Details</legend>
+        <label>Degree & Branch:</label>
+        <input type="text" name="degree" required>
+
+        <label>College / University Name:</label>
+        <input type="text" name="college" required>
+
+        <label>Year of Passing:</label>
+        <input type="number" name="yop" min="2000" max="2035" required>
+      </fieldset>
+
+      <!-- Internship Related -->
+      <fieldset>
+        <legend>Internship Related</legend>
+        <label>Domain:</label>
+        <input type="text" name="domain" value="Software" readonly>
+
+        <label>Internship Mode:</label>
+        <select name="mode" required>
+          <option value="">Select</option>
+          <option>On-site</option>
+          <option>Remote</option>
+          <option>Hybrid</option>
+        </select>
+
+        <label>Joining Date:</label>
+        <input type="date" name="joining_date" required>
+
+        <label>Duration:</label>
+        <select name="duration" required>
+          <option value="">Select</option>
+          <option>1 month</option>
+          <option>2 months</option>
+          <option>3 months</option>
+          <option>6 months</option>
+        </select>
+      </fieldset>
+
+      <!-- Payment Details -->
+      <fieldset>
+        <legend>Payment Details</legend>
+        <label>Bank Account Holder Name:</label>
+        <input type="text" name="holder_name" required>
+
+        <label>Bank Name:</label>
+        <input type="text" name="bank_name" required>
+
+        <label>Account Number:</label>
+        <input type="text" name="account_number" required>
+
+        <label>IFSC Code:</label>
+        <input type="text" name="ifsc" required>
+      </fieldset>
+
+      <!-- Documents -->
+      <fieldset>
+        <legend>Documents</legend>
+        <label>Resume (PDF):</label>
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <label>ID Proof (Aadhar / PAN / DL):</label>
+        <input type="file" name="idproof" accept=".pdf,.jpg,.jpeg,.png" required>
+      </fieldset>
+
+      <!-- Emergency Contact -->
+      <fieldset>
+        <legend>Emergency Contact</legend>
+        <label>Emergency Contact Name:</label>
+        <input type="text" name="emg_name" required>
+
+        <label>Emergency Contact Number:</label>
+        <input type="tel" name="emg_phone" required>
+      </fieldset>
+
+      <!-- Declaration -->
+      <fieldset>
+        <legend>Declaration</legend>
+        <label>
+          <input type="checkbox" name="declaration" required>
+          I confirm that the details provided are true and correct.
+        </label>
+      </fieldset>
+
+      <!-- Buttons Wrapper -->
+<div class="button-group">
+  <button type="submit">Submit</button>
+  <button type="reset">Clear</button>
+</div>
+
+<div id="successMessage" style="display:none; color: green; font-weight: bold; margin-top: 20px;">
+  ✅ Form submitted successfully!
+</div>
+
+
+
+  <!-- ✅ Validation Script -->
+  <script>
+  document.getElementById("candidateForm").addEventListener("submit", function(event) {
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let emailError = document.getElementById("emailError");
+    let phoneError = document.getElementById("phoneError");
+    let valid = true;
+
+    // Reset error messages and success message
+    emailError.style.display = "none";
+    phoneError.style.display = "none";
+    document.getElementById("successMessage").style.display = "none";
+
+    // Email validation
+    let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+    if (!emailPattern.test(email)) {
+      emailError.style.display = "block";
+      valid = false;
+    }
+
+    // Phone validation
+    let phonePattern = /^[0-9]{10}$/;
+    if (!phonePattern.test(phone)) {
+      phoneError.style.display = "block";
+      valid = false;
+    }
+
+    // ✅ Show success message if valid
+    if (valid) {
+      event.preventDefault(); // prevent actual form submission
+      document.getElementById("successMessage").style.display = "block";
+      document.getElementById("candidateForm").reset();
+    } else {
+      event.preventDefault(); // still block if invalid
+    }
+  });
+</script>
+
+
+</body>
+</html>
+
+

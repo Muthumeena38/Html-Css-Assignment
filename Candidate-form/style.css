@@ -1,0 +1,126 @@
+/* General styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #eef2f5; /* Dark blue gradient */
+  margin: 0;
+  padding: 0;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 850px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px 35px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading */
+.container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2c3e50;
+}
+
+/* Fieldset and legend */
+fieldset {
+  border: 1px solid #ccc;
+  margin-bottom: 25px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+legend {
+  font-weight: bold;
+  color: #2c3e50;
+  padding: 0 10px;
+}
+
+/* Labels and inputs */
+label {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+label::after {
+  content: "*";
+  color: red;
+  margin-left: 5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #3498db;
+  outline: none;
+  box-shadow: 0 0 6px rgba(52, 152, 219, 0.4);
+}
+
+/* Error message */
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: -8px;
+  margin-bottom: 8px;
+  display: none;
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  margin: 10px 10px 0 0;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button[type="submit"] {
+  background: #2980b9;
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background: #2471a3;
+}
+
+button[type="reset"] {
+  background: #e74c3c;
+  color: white;
+}
+
+button[type="reset"]:hover {
+  background: #c0392b;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+
+  input, select, textarea {
+    font-size: 13px;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+
