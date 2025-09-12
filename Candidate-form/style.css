@@ -122,5 +122,61 @@ button[type="reset"]:hover {
     margin-bottom: 10px;
   }
 }
+.button-group {
+  display: flex;
+  justify-content: center; /* centers buttons horizontally */
+  gap: 15px;              /* space between buttons */
+  margin-top: 20px;       /* space above buttons */
+}
+/* Keep checkboxes and radios auto-sized */
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  margin-right: 8px;
+  transform: scale(1.1); /* slightly bigger for better visibility */
+  cursor: pointer;
+  vertical-align: middle;   /* align checkbox with text */
+  position: relative;
+  top: -1px;                /* fine-tune: lift it a little */
+}
+
+/* Declaration alignment */
+label.declaration {
+  display: flex;
+  align-items: center;  /* keeps items in line */
+  gap: 8px;             /* space between checkbox and text */
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+label.declaration::after {
+  content: "*";
+  color: red;
+  margin-left: 5px;
+}
+/* Input, select, and textarea styling */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 95%;             /* slightly smaller so it doesn’t touch outer box */
+  padding: 10px;
+  margin-top: 5px;        /* space between label and box */
+  margin-bottom: 15px;    /* space after each box */
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background-color: #fff; /* ensures box is separate from grey background */
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: block;
+  box-sizing: border-box;
+}
+
+
 
 

@@ -38,37 +38,50 @@ body {
 header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: center;   /* vertical alignment */
   border-bottom: 2px solid #000;
-  padding-bottom: 15px;
+  padding: 10px 20px;
 }
 
 .college-logo {
-  width: 100px;
-  height: auto;
+  width: 110px;
+  height: 135px;
+  object-fit: contain;   /* keeps logo aspect ratio */
+  border: 1px solid #000; /* optional border to match photo */
+  margin-right: 20px;
 }
 
+
 .student-photo {
-  width: 100px;
-  height: 120px;
+  width: 110px;       /* slightly taller photo */
+  height: 135px;
   border: 1px solid #000;
+  margin-left: 20px;  /* spacing between text and photo */
 }
 
 .college-name {
   text-align: center;
-  flex-grow: 1;
+  flex-grow: 1;        /* ensures text stays centered */
 }
 
 .college-name h1 {
   margin: 0;
   font-size: 22px;
   color: black;
+  font-weight: bold;
 }
 
-.college-name h2, .college-name h3 {
-  margin: 3px 0;
+.college-name p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.college-name h2, 
+.college-name h3 {
+  margin: 5px 0;
   color: black;
 }
+
 
 .student-details {
   margin-top: 15px;
